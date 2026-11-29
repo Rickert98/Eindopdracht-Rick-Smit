@@ -1,11 +1,13 @@
 import styles from './LibraryGame.module.css'
+import {useNavigate} from 'react-router-dom';
 
 function LibraryGameArticle ({game, filters}) {
+    const navigate = useNavigate();
     /* When filter is set to "All games" show all games in library */
     if (filters==="All games") {
         return (
             <li className={styles['list-item']}>
-                <button className={styles['button']}>
+                <button className={styles['button']} onClick={(() => {navigate(`/game/${game.gameId}`)})}>
                     <div className={styles['image-wrapper']}>
                         <img src={game.background} alt="background image" className={styles['image']}/>
                     </div>
@@ -20,7 +22,7 @@ function LibraryGameArticle ({game, filters}) {
         if (game.genre.includes(filters)) {
             return (
                 <li className={styles['list-item']}>
-                    <button className={styles['button']}>
+                    <button className={styles['button']} onClick={(() => {navigate(`/game/${game.gameId}`)})}>
                         <div className={styles['image-wrapper']}>
                             <img src={game.background} alt="background image" className={styles['image']}/>
                         </div>

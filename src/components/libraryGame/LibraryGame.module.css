@@ -27,21 +27,46 @@
     border-radius: 5px 0 0 5px;
 }
 
+
+
+.details-header, .detail{
+    text-align: start;
+    margin-left: 5px;
+
+}
+
 .details-wrapper {
+    display: flex;
+    flex-direction: column;
     flex-shrink:2;
     flex-grow:1;
     background-color: var(--color-tertiary);
     border-radius: 0 5px 5px 0;
 }
 
-.details-header, .detail{
-    text-align: start;
-    margin-left: 5px;
+.details-wrapper:hover {
+    display: flex;
+    flex-direction: column;
+    flex-shrink:2;
+    flex-grow:1;
+    background-color: white;
+    border-radius: 0 5px 5px 0;
 }
 
-.details-header{
-    margin-bottom: 15px;
+.detail {
+    height: 100%;
+    text-overflow: ellipsis;
+    overflow: scroll;
 }
+
+
+.details-header{
+    margin-bottom: 5px;
+}
+
+
+
+
 
 
 

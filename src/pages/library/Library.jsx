@@ -119,7 +119,7 @@ function Library () {
                         </section>
                         {error && <ErrorMessage message="Something went wrong when fetching your data. Try again later"/>}
                     </>
-                : <p>Log in to see your library</p> }
+                : <p className={styles['login-message']}>Log in to see your library</p> }
         </>
     )
 }
