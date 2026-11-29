@@ -53,3 +53,14 @@
     appearance: none;
 }
 
+.login-message {
+    margin-top: 40px;
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 10px;
+    background-color: var(--color-tertiary);
+    height: fit-content;
+    font-weight: 600;
+    font-size: 20px;
+}
+

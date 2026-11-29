@@ -194,7 +194,7 @@ function Home () {
                 {/* Insert section Recently released */}
                 {gamesRecent.length > 0 && (
                     <section className="recently-released">
-                        <h2 className='section-header'>Recently released</h2>
+                        <h2>Recently released</h2>
                         <ul className="List-games-wrapper">
                             {gamesRecent.map((game) => {
                                 return(
@@ -220,7 +220,7 @@ function Home () {
                 )}
                 {gamesRated.length > 0 && (
                     <section className="recently-released">
-                        <h2 className='section-header'>Top rated</h2>
+                        <h2>Top rated</h2>
                         <ul className="List-games-wrapper">
                             {gamesRated.map((game) => {
                                 return(
