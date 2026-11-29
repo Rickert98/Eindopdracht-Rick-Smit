@@ -17,6 +17,8 @@ function Library () {
     const {isAuth, user } = useContext(AuthContext);
 
     useEffect(()=>{
+        const controller = new AbortController();
+
         async function fetchLibrary() {
             toggleLoading(true);
             toggleError(false);
@@ -29,7 +31,8 @@ function Library () {
                         'novi-education-project-id': import.meta.env.VITE_NOVI_API_KEY,
                         'Content-Type': 'application/json',
                         'accept': '*/*',
-                    }
+                    },
+                    signal: controller.signal,
                 });
                 setUserLibrary(library.data);
 
@@ -42,15 +45,21 @@ function Library () {
                 const allGenres = library.data.map((gameGenres)=>{return gameGenres.genre.split(', ')});
                 allGenres.splice(0,0,"All games");
                 setGenres(allGenres.flat().filter(onlyUnique));
-
             } catch(e) {
-                console.error(e);
-                toggleError(true);
+                if(axios.isCancel(e)) {
+                    console.log("Cancelled request")
+                } else {
+                    console.error(e);
+                    toggleError(true);
+                }
             }
         }
         fetchLibrary()
         console.log(userLibrary);
         toggleLoading(false);
+        return function cleanup(){
+            controller.abort();
+        }
     },[]);
 
     useEffect(() => {
