@@ -16,7 +16,7 @@ import Library from './pages/library/Library.jsx';
 import Login from './pages/login/Login.jsx';
 import Register from './pages/register/Register.jsx';
 import GameDetail from './pages/game_detail/Game_detail.jsx';
-
+import Search from './pages/search/Search.jsx';
 
 
 /* 2.0 Function App ==================================================================================================*/
@@ -33,6 +33,7 @@ function App() {
                     <Route path="/login" element={<Login/>}/>
                     <Route path="/register" element={<Register/>}/>
                     <Route path="game/:id" element={<GameDetail/>}/>
+                    <Route path="/search" element={<Search/>}/>
                 </Routes>
             </main>
         </>

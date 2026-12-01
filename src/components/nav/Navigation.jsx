@@ -22,6 +22,10 @@ function Navigation() {
                     <NavLink className={({isActive})=> isActive ? 'nav-link-active' : 'nav-link-inactive'} to="/library">Library</NavLink>
                 </li>
 
+                <li className="nav_li">
+                    <NavLink className={({isActive})=> isActive ? 'nav-link-active' : 'nav-link-inactive'} to="/search">Search</NavLink>
+                </li>
+
 
                 {isAuth ?
                     <>

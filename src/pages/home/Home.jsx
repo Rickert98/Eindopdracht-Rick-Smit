@@ -2,10 +2,10 @@ import axios from 'axios';
 import {useContext, useEffect, useState} from 'react';
 import { AuthContext } from '../../context/AuthContext.jsx';
 
-import mockGames from '../../constants/mockGames.json'
+import mockGames from '../../constants/mockGames.json';
 
 import GameTile from '../../components/homepage_gametile/homepage_gametile.jsx';
-import PopularGames from '../../components/homepage_populargames/homepage_populargames.jsx'
+import PopularGames from '../../components/homepage_populargames/homepage_populargames.jsx';
 import AddButton from '../../components/addButton/AddButton.jsx';
 import ErrorMessage from '../../components/errorMessage/ErrorMessage.jsx';
 
