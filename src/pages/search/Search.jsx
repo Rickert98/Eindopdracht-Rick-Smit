@@ -135,6 +135,11 @@ function SearchPage () {
     function Test (){
         console.log("testing");
         for (const key in searchQuery) {
+            if (Array.isArray(searchQuery[key])) {
+                console.log("is array");
+            } else {
+                console.log("is geen array");
+            }
             console.log(key);
         };
     }
