@@ -99,12 +99,27 @@ function SearchPage () {
 
     async function fetchGames () {
 
+        const query = {...searchQuery};
+
+        for (const key in query) {
+            if (Array.isArray(query[key])) {
+                query[key] = query[key].join(", ");
+
+                console.log("is array");
+
+                console.log(query);
+            } else {
+                console.log("is geen array");
+            }
+            console.log(key);
+        }
+
 
         try {
             const response = await axios.get(`${API_URL_RAWG}games`, {
                 params: {
                     key: API_KEY_RAWG,
-                    ...searchQuery,
+                    ...query,
                 },
             });
             setSearchResults(response.data.results);
@@ -136,32 +151,8 @@ function SearchPage () {
         console.log(filterPlatforms)
     }
 
-
-    function Test (){
-        console.log("testing");
-
-        const query = {...searchQuery};
-
-        for (const key in query) {
-            if (Array.isArray(query[key])) {
-                query[key] = query[key].join(", ");
-
-                console.log("is array");
-
-                console.log(query);
-            } else {
-                console.log("is geen array");
-            }
-            console.log(key);
-
-        };
-    }
-
-
-
     return (
         <>
-            <button onClick={(()=>Test())}>Test</button>
             <section className={styles['section-search']}>
                 <h1>Search Page</h1>
                 <form>
