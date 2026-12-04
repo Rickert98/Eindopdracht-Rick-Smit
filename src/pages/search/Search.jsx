@@ -7,6 +7,8 @@ import GameTile from '../../components/homepage_gametile/homepage_gametile.jsx';
 import AddButton from "../../components/addButton/AddButton.jsx";
 import ErrorMessage from '../../components/errorMessage/ErrorMessage.jsx';
 
+import SearchFilters from '../../components/searchFilters/searchFilters.jsx'
+
 function SearchPage () {
     /* =================== Set constants ============================================================================ */
     const API_URL_NOVI = `https://novi-backend-api-wgsgz.ondigitalocean.app/api/userLibrary`;
@@ -19,7 +21,9 @@ function SearchPage () {
     const [searching, toggleSearching] = useState(false);
     const [userLibrary, setUserLibrary] = useState([]);
     const [filterGenres, setFilterGenres] = useState([]);
+    const [genres, toggleGenres] = useState(false);
     const [filterPlatforms, setFilterPlatforms] = useState([]);
+    const [platforms, togglePlatforms] = useState(false);
 
     const [loading, toggleLoading] = useState(false);
     const [error, toggleError] = useState(false);
@@ -42,7 +46,7 @@ function SearchPage () {
                 });
 
                 setState(response.data.results);
-                console.log("Succesfully received data from RAWG");
+                console.log("Succesfully received data from RAWG:", response.data.results);
             } catch (e){
                 console.warn("RAWG api is not available");
                 console.error(e);
@@ -107,6 +111,7 @@ function SearchPage () {
             const query = {...searchQuery};
 
             for (const key in query) {
+
                 /* If value of certain key is an array. Make an string of all elements in the array */
                 if (Array.isArray(query[key])) {
                     query[key] = query[key].join(", ");
@@ -114,8 +119,10 @@ function SearchPage () {
                     console.log("is array");
 
                     console.log(query);
-                } else {
-                    console.log("is geen array");
+                }
+                /* If the object key is empty delete it. RAWG doesn't return data when an query parameter is empty */
+                if (!query[key]) {
+                    delete query[key];
                 }
                 console.log(key);
             }
@@ -149,6 +156,7 @@ function SearchPage () {
         if (searching === true) {
             fetchGames ();
         }
+        console.log('Searchquery is:', searchQuery)
 
     },[searching]);
 
@@ -171,58 +179,99 @@ function SearchPage () {
                 ...searchQuery,
                 [changedFieldName]: newValue,
             });
+        } else {
+            setSearchQuery({
+                ...searchQuery,
+                [changedFieldName]: e.target.value,
+            });
         }
+    }
+    /* =================== Handle visibility buttons of the filters ================================================= */
+    /* When set to true it will show all the filters available. When set to false it will hide all the filters. */
+    function visibilityFilters(state, toggleState) {
+        event.preventDefault();
+        state === true ? toggleState(false) : toggleState(true);
     }
 
     return (
         <>
-            <section className={styles['section-search']}>
-                <h1>Search Page</h1>
-                {
-                    loading ? <p>Loading...</p> :
-                        error === true ? <ErrorMessage message="Something went wrong with fetching data from external api. Try again later"/> :
-                            <>
-                                <form>
-                                    {filterGenres &&
-                                        filterGenres.map((filter)=>{
-                                            return (
-                                                <label>
-                                                    {filter.name}
-                                                    <input
-                                                        type="checkbox"
-                                                        name="genres"
-                                                        id={`button-${filter.slug}`}
-                                                        value={filter.slug}
-                                                        onChange={handleChange}
-                                                    />
-                                                </label>
+            <div className='inner-content-container'>
+                <section className={styles['section-search']}>
+                    <h1>Search Page</h1>
+                    {
+                        loading ? <p>Loading...</p> :
+                            error === true ? <ErrorMessage message="Something went wrong with fetching data from external api. Try again later"/> :
+                                <>
+                                    <form>
+                                        <label className={styles['label-text']}>
+                                            Enter name:
+                                            <input
+                                                type="text"
+                                                name="search"
+                                                value={searchQuery.search}
+                                                onChange={handleChange}
+                                            />
+                                        </label>
+                                        {filterGenres &&
+                                            (
+                                                <>
+                                                    <button
+                                                        className={styles['button']}
+                                                        onClick={(() => visibilityFilters(genres, toggleGenres))}
+                                                    >
+                                                        Genres:
+                                                    </button>
+                                                    {
+                                                        genres === true &&
+                                                        filterGenres.map((filter) => {
+                                                        return (
+                                                            <SearchFilters
+                                                                key={`searchfilter-${filter.id}`}
+                                                                filterName={filter.name}
+                                                                value={filter.slug}
+                                                                inputName="genres"
+                                                                handleChange={handleChange}
+                                                                query={searchQuery.genres}
+                                                            />
+                                                        )
+                                                    })}
+                                                </>
                                             )
-                                        })
-                                    }
-                                    {filterPlatforms &&
-                                        filterPlatforms.map((filter)=>{
-                                            return (
-                                                <label>
-                                                    {filter.name}
-                                                    <input
-                                                        type="checkbox"
-                                                        name="platforms"
-                                                        id={`button-${filter.id}`}
-                                                        value={filter.id}
-                                                        onChange={handleChange}
-                                                    />
-                                                </label>
+                                        }
+                                        {filterPlatforms &&
+                                            (
+                                                <>
+                                                    <button
+                                                        className={styles['button']}
+                                                        onClick={(() => visibilityFilters(platforms, togglePlatforms))}
+                                                    >
+                                                        Platforms:
+                                                    </button>
+                                                    {
+                                                        platforms === true &&
+                                                        filterPlatforms.map((filter)=>{
+                                                            return (
+                                                                <SearchFilters
+                                                                    key={`searchfilter-${filter.id}`}
+                                                                    filterName={filter.name}
+                                                                    value={filter.id}
+                                                                    inputName="platforms"
+                                                                    handleChange={handleChange}
+                                                                />
+                                                            )
+                                                        })
+                                                    }
+                                                </>
                                             )
-                                        })
-                                    }
-                                </form>
-                                <button onClick={(()=>{toggleSearching(true)})}>Search</button>
-                            </>
-                }
+                                        }
+                                    </form>
+                                    <button onClick={(()=>{toggleSearching(true)})}>Search</button>
+                                </>
+                    }
 
-            </section>
-            <section className={styles['section-results']}>
-                {searchResults.length > 0 && (
+                </section>
+                <section className={styles['section-results']}>
+                    {searchResults.length > 0 && (
                         <ul className="List-games-wrapper">
                             {searchResults.map((game) => {
                                 return(
@@ -230,7 +279,7 @@ function SearchPage () {
                                         key={game.id}
                                         background_image={game.background_image}
                                         name={game.name}
-                                        genres={game.genres[0].name}
+                                        genres={game.genres[0]?.name}
                                         released={game.released}
                                         id={game.id}
                                     >
@@ -243,8 +292,9 @@ function SearchPage () {
                                 )
                             })}
                         </ul>
-                )}
-            </section>
+                    )}
+                </section>
+            </div>
         </>
 
     )
