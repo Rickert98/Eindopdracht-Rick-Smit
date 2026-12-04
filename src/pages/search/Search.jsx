@@ -19,6 +19,11 @@ function SearchPage () {
     const [filterGenres, setFilterGenres] = useState([]);
     const [filterPlatforms, setFilterPlatforms] = useState([]);
 
+
+    const [newTest, setNewTest] = useState({});
+
+
+
     const [loading, toggleLoading] = useState(false);
     const [error, toggleError] = useState(false);
 
@@ -134,13 +139,21 @@ function SearchPage () {
 
     function Test (){
         console.log("testing");
-        for (const key in searchQuery) {
-            if (Array.isArray(searchQuery[key])) {
+
+        const query = {...searchQuery};
+
+        for (const key in query) {
+            if (Array.isArray(query[key])) {
+                query[key] = query[key].join(", ");
+
                 console.log("is array");
+
+                console.log(query);
             } else {
                 console.log("is geen array");
             }
             console.log(key);
+
         };
     }
 
