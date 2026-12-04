@@ -93,6 +93,8 @@ function SearchPage () {
 
 
     async function fetchGames () {
+
+
         try {
             const response = await axios.get(`${API_URL_RAWG}games`, {
                 params: {
@@ -113,18 +115,16 @@ function SearchPage () {
 
     function handleChange (e) {
         const changedFieldName = e.target.name;
-        /*const newValue = e.target.type === "checkbox" ? e.target.checked : e.target.value;*/
 
         if (e.target.type === "checkbox") {
-            const targetName = e.target.name;
-            const newValue = searchQuery[targetName] ? `${searchQuery[targetName]}, ${e.target.value}` : e.target.value
+            const currentValue = searchQuery[changedFieldName] || [];
+            const newValue = e.target.checked ? [...currentValue, e.target.value] : currentValue.filter((value) => value !== e.target.value);
 
             setSearchQuery({
                 ...searchQuery,
                 [changedFieldName]: newValue,
             });
-            console.log(`dit zoek ik: ${newValue}`)
-            }
+        }
 
         console.log(searchQuery);
         console.log(filterGenres);
@@ -132,9 +132,18 @@ function SearchPage () {
     }
 
 
+    function Test (){
+        console.log("testing");
+        for (const key in searchQuery) {
+            console.log(key);
+        };
+    }
+
+
 
     return (
         <>
+            <button onClick={(()=>Test())}>Test</button>
             <section className={styles['section-search']}>
                 <h1>Search Page</h1>
                 <form>
@@ -146,6 +155,7 @@ function SearchPage () {
                                     <input
                                         type="checkbox"
                                         name="genres"
+                                        id={`button-${filter.slug}`}
                                         value={filter.slug}
                                         onChange={handleChange}
                                     />
@@ -161,6 +171,7 @@ function SearchPage () {
                                     <input
                                         type="checkbox"
                                         name="platforms"
+                                        id={`button-${filter.id}`}
                                         value={filter.id}
                                         onChange={handleChange}
                                     />
