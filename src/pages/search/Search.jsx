@@ -1,13 +1,13 @@
 import axios from 'axios';
 import {useState, useEffect, useContext} from 'react';
 import styles from './Search.module.css';
-import mockGames from "../../constants/mockGames.json";
 import {AuthContext} from "../../context/AuthContext.jsx";
 
 import GameTile from '../../components/homepage_gametile/homepage_gametile.jsx';
 import AddButton from "../../components/addButton/AddButton.jsx";
 
 function SearchPage () {
+    /* =================== Set constants ============================================================================ */
     const API_URL_NOVI = `https://novi-backend-api-wgsgz.ondigitalocean.app/api/userLibrary`;
     const API_URL_RAWG = 'https://api.rawg.io/api/';
     const API_KEY_RAWG = import.meta.env.VITE_API_KEY;
@@ -15,43 +15,35 @@ function SearchPage () {
 
     const [searchResults, setSearchResults] = useState([]);
     const [searchQuery, setSearchQuery] = useState([]);
+    const [searching, toggleSearching] = useState(false);
     const [userLibrary, setUserLibrary] = useState([]);
     const [filterGenres, setFilterGenres] = useState([]);
     const [filterPlatforms, setFilterPlatforms] = useState([]);
 
-
-    const [newTest, setNewTest] = useState({});
-
-
-
     const [loading, toggleLoading] = useState(false);
     const [error, toggleError] = useState(false);
 
+    /* =================== Refresh cycle ============================================================================ */
     useEffect (() => {
         toggleLoading(true);
         toggleError(false);
         const controller = new AbortController();
 
-        /* Fetch platforms and genres on refresh. Use it for  */
+        /* ============================ Async functions ============================================================= */
+        /* Fetch filters from RAWG. These will later be used for creating filter-buttons and setting filters */
         async function FetchFilters (endpoint, setState) {
             try {
                 const response = await axios.get(`${API_URL_RAWG}${endpoint}`, {
                     params: {
                         key: API_KEY_RAWG,
-
                     },
                     signal: controller.signal,
                 });
 
-                /* If RAWG doesnt respond, switch to mockdata */
-                if (response.status !== 200) {
-                    throw new Error(`API error: ${response.status}`);
-                }
-                /* If no problem. Set state with the results */
                 setState(response.data.results);
                 console.log("Succesfully received data from RAWG");
             } catch (e){
-                console.warn("RAWG api is not available, switching to mockdata");
+                console.warn("RAWG api is not available");
                 console.error(e);
             }
             return function cleanup() {
@@ -87,68 +79,98 @@ function SearchPage () {
             }
         }
 
-        /* ==========          ==================================================================          ========== */
+        /* ============================ Call Async functions ======================================================== */
+        /* ================================================== Fetch filters ========================================= */
         FetchFilters("genres", setFilterGenres);
         FetchFilters("platforms", setFilterPlatforms);
 
-        /* Finally fetch user library and set loading to false */
+        /* ================================================== Fetch userlibrary ===================================== */
         fetchUserLibrary();
+
         toggleLoading(false);
     }, []);
 
+    /* =================== Update cycle ============================================================================= */
+    useEffect(() => {
+        const controller = new AbortController();
 
-    async function fetchGames () {
+        /* ============================ Async function ============================================================== */
+        /* Fetch games from RAWG using selected filters */
+        async function fetchGames () {
 
-        const query = {...searchQuery};
+            /*  Handle change function creates an  object containing arrays for the filters.
+                RAWG api doesn't understand that. Turn it into object key-value pairs.
+            */
 
-        for (const key in query) {
-            if (Array.isArray(query[key])) {
-                query[key] = query[key].join(", ");
+            /* Don't want to alter the searchQuery state because user might want to add/delete filters later */
+            const query = {...searchQuery};
 
-                console.log("is array");
+            for (const key in query) {
+                /* If value of certain key is an array. Make an string of all elements in the array */
+                if (Array.isArray(query[key])) {
+                    query[key] = query[key].join(", ");
 
-                console.log(query);
-            } else {
-                console.log("is geen array");
+                    console.log("is array");
+
+                    console.log(query);
+                } else {
+                    console.log("is geen array");
+                }
+                console.log(key);
             }
-            console.log(key);
+
+            /* Try fetching games using the query */
+            try {
+                const response = await axios.get(`${API_URL_RAWG}games`, {
+                    params: {
+                        key: API_KEY_RAWG,
+                        ...query,
+                    },
+                    signal: controller.signal,
+                });
+                setSearchResults(response.data.results);
+                console.log("Succesfully received data from RAWG");
+                console.log(response);
+            } catch (e){
+                console.error(e);
+            } finally {
+                /* Important! Set searching to false so it doesn't keep repeating */
+                toggleSearching(false);
+                console.log("hier zijn de results");
+                console.log(searchResults);
+            } return function cleanup() {
+                controller.abort();
+            }
         }
 
-
-        try {
-            const response = await axios.get(`${API_URL_RAWG}games`, {
-                params: {
-                    key: API_KEY_RAWG,
-                    ...query,
-                },
-            });
-            setSearchResults(response.data.results);
-            console.log("Succesfully received data from RAWG");
-            console.log(response);
-        } catch (e){
-            console.error(e);
-        } finally {
-            console.log("hier zijn de results");
-            console.log(searchResults);
+        /* ============================ Call Async function ========================================================= */
+        /* Only fetchGames if searching is toggled to true */
+        if (searching === true) {
+            fetchGames ();
         }
-    }
 
+    },[searching]);
+
+
+    /* =================== Handle form change ======================================================================= */
     function handleChange (e) {
         const changedFieldName = e.target.name;
 
+        /*
+            If checkbox: add value of checkbox to the array of the filter.
+            If filter doensn't exist yet, create empty array and add the value to it.
+        */
         if (e.target.type === "checkbox") {
             const currentValue = searchQuery[changedFieldName] || [];
-            const newValue = e.target.checked ? [...currentValue, e.target.value] : currentValue.filter((value) => value !== e.target.value);
+            const newValue = e.target.checked ?
+                [...currentValue, e.target.value]
+                : currentValue.filter((value) => value !== e.target.value);
 
             setSearchQuery({
                 ...searchQuery,
                 [changedFieldName]: newValue,
             });
         }
-
-        console.log(searchQuery);
-        console.log(filterGenres);
-        console.log(filterPlatforms)
     }
 
     return (
@@ -190,7 +212,7 @@ function SearchPage () {
                     }
                 </form>
 
-                <button onClick={(()=>{fetchGames()})}>KLik mij</button>
+                <button onClick={(()=>{toggleSearching(true)})}>KLik mij</button>
             </section>
             <section className={styles['section-results']}>
                 {searchResults.length > 0 && (
