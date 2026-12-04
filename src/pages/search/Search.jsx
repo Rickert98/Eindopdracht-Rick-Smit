@@ -5,6 +5,7 @@ import {AuthContext} from "../../context/AuthContext.jsx";
 
 import GameTile from '../../components/homepage_gametile/homepage_gametile.jsx';
 import AddButton from "../../components/addButton/AddButton.jsx";
+import ErrorMessage from '../../components/errorMessage/ErrorMessage.jsx';
 
 function SearchPage () {
     /* =================== Set constants ============================================================================ */
@@ -177,42 +178,48 @@ function SearchPage () {
         <>
             <section className={styles['section-search']}>
                 <h1>Search Page</h1>
-                <form>
-                    {filterGenres &&
-                        filterGenres.map((filter)=>{
-                            return (
-                                <label>
-                                    {filter.name}
-                                    <input
-                                        type="checkbox"
-                                        name="genres"
-                                        id={`button-${filter.slug}`}
-                                        value={filter.slug}
-                                        onChange={handleChange}
-                                    />
-                                </label>
-                            )
-                        })
-                    }
-                    {filterPlatforms &&
-                        filterPlatforms.map((filter)=>{
-                            return (
-                                <label>
-                                    {filter.name}
-                                    <input
-                                        type="checkbox"
-                                        name="platforms"
-                                        id={`button-${filter.id}`}
-                                        value={filter.id}
-                                        onChange={handleChange}
-                                    />
-                                </label>
-                            )
-                        })
-                    }
-                </form>
+                {
+                    loading ? <p>Loading...</p> :
+                        error === true ? <ErrorMessage message="Something went wrong with fetching data from external api. Try again later"/> :
+                            <>
+                                <form>
+                                    {filterGenres &&
+                                        filterGenres.map((filter)=>{
+                                            return (
+                                                <label>
+                                                    {filter.name}
+                                                    <input
+                                                        type="checkbox"
+                                                        name="genres"
+                                                        id={`button-${filter.slug}`}
+                                                        value={filter.slug}
+                                                        onChange={handleChange}
+                                                    />
+                                                </label>
+                                            )
+                                        })
+                                    }
+                                    {filterPlatforms &&
+                                        filterPlatforms.map((filter)=>{
+                                            return (
+                                                <label>
+                                                    {filter.name}
+                                                    <input
+                                                        type="checkbox"
+                                                        name="platforms"
+                                                        id={`button-${filter.id}`}
+                                                        value={filter.id}
+                                                        onChange={handleChange}
+                                                    />
+                                                </label>
+                                            )
+                                        })
+                                    }
+                                </form>
+                                <button onClick={(()=>{toggleSearching(true)})}>Search</button>
+                            </>
+                }
 
-                <button onClick={(()=>{toggleSearching(true)})}>KLik mij</button>
             </section>
             <section className={styles['section-results']}>
                 {searchResults.length > 0 && (
