@@ -1,9 +1,24 @@
 import styles from "./searchFilters.module.css";
+import { useState, useEffect } from 'react';
 
 function SearchFilter ({filterName, value, inputName, handleChange, query}) {
-    const isChecked = query ? query.filter((item) => {
-        if (item === value) { return true} else { return false}
-    }) : false;
+    const [isChecked, toggleIsChecked] = useState(false);
+
+    useEffect (() => {
+        const check = query?.includes(value.toString());
+        toggleIsChecked(check);
+
+        console.log('dit is de query:', query)
+        console.log('dit is de value', value)
+        console.log("dit is de check:", check)
+    },[])
+
+    function handleCheck (e) {
+        e.target.checked  ? toggleIsChecked(true) : toggleIsChecked(false);
+        handleChange(e)
+    }
+
+
     return (
         <label className={styles['label']}>
             {filterName}
@@ -12,8 +27,8 @@ function SearchFilter ({filterName, value, inputName, handleChange, query}) {
                 type="checkbox"
                 name={inputName}
                 value={value}
-                onChange={handleChange}
-                checked={isChecked === true ? true : false}
+                onChange={handleCheck}
+                checked={isChecked}
             />
         </label>
     )

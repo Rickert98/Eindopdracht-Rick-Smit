@@ -1,3 +1,44 @@
+.section-search {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.search-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.label-text {
+    padding: 5px;
+    border-radius: 10px;
+    text-align: center;
+
+}
+
 .button {
-    background-color: green;
+    padding: 2px;
+    border: 1px black solid;
+    border-radius: 5px;
+    margin-top: 10px;
+    margin-bottom: 2px;
+
+    width: 100px;
+}
+
+.button-search {
+    padding: 5px;
+    border-radius: 10px;
+    margin-left: 10px;
+}
+
+.filter-wrapper {
+    text-align: start;
+}
+
+.section-results {
+    margin-top: 20px;
 }

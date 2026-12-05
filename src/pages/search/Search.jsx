@@ -195,23 +195,33 @@ function SearchPage () {
 
     return (
         <>
-            <div className='inner-content-container'>
+            <div className={`inner-content-container ${styles['search-outer-container']}`}>
                 <section className={styles['section-search']}>
                     <h1>Search Page</h1>
                     {
                         loading ? <p>Loading...</p> :
                             error === true ? <ErrorMessage message="Something went wrong with fetching data from external api. Try again later"/> :
                                 <>
-                                    <form>
-                                        <label className={styles['label-text']}>
-                                            Enter name:
-                                            <input
-                                                type="text"
-                                                name="search"
-                                                value={searchQuery.search}
-                                                onChange={handleChange}
-                                            />
-                                        </label>
+                                    <form className={styles['search-form']}>
+                                        <div>
+                                            <label >
+                                                <input
+                                                    type="text"
+                                                    name="search"
+                                                    value={searchQuery.search}
+                                                    onChange={handleChange}
+                                                    placeholder="Search game title"
+                                                    size="100"
+                                                    className={styles['label-text']}
+                                                />
+                                            </label>
+                                            <button
+                                                className={styles['button-search']}
+                                                onClick={(()=>{toggleSearching(true)})}>
+                                                Search
+                                            </button>
+                                        </div>
+
                                         {filterGenres &&
                                             (
                                                 <>
@@ -221,20 +231,22 @@ function SearchPage () {
                                                     >
                                                         Genres:
                                                     </button>
-                                                    {
-                                                        genres === true &&
-                                                        filterGenres.map((filter) => {
-                                                        return (
-                                                            <SearchFilters
-                                                                key={`searchfilter-${filter.id}`}
-                                                                filterName={filter.name}
-                                                                value={filter.slug}
-                                                                inputName="genres"
-                                                                handleChange={handleChange}
-                                                                query={searchQuery.genres}
-                                                            />
-                                                        )
-                                                    })}
+                                                    <div className={styles['filter-wrapper']}>
+                                                        {
+                                                            genres === true &&
+                                                            filterGenres.map((filter) => {
+                                                                return (
+                                                                    <SearchFilters
+                                                                        key={`searchfilter-${filter.id}`}
+                                                                        filterName={filter.name}
+                                                                        value={filter.slug}
+                                                                        inputName="genres"
+                                                                        handleChange={handleChange}
+                                                                        query={searchQuery.genres}
+                                                                    />
+                                                                )
+                                                            })}
+                                                    </div>
                                                 </>
                                             )
                                         }
@@ -247,25 +259,28 @@ function SearchPage () {
                                                     >
                                                         Platforms:
                                                     </button>
-                                                    {
-                                                        platforms === true &&
-                                                        filterPlatforms.map((filter)=>{
-                                                            return (
-                                                                <SearchFilters
-                                                                    key={`searchfilter-${filter.id}`}
-                                                                    filterName={filter.name}
-                                                                    value={filter.id}
-                                                                    inputName="platforms"
-                                                                    handleChange={handleChange}
-                                                                />
-                                                            )
-                                                        })
-                                                    }
+                                                    <div className={styles['filter-wrapper']}>
+                                                        {
+                                                            platforms === true &&
+                                                            filterPlatforms.map((filter)=>{
+                                                                return (
+                                                                    <SearchFilters
+                                                                        key={`searchfilter-${filter.id}`}
+                                                                        filterName={filter.name}
+                                                                        value={filter.id}
+                                                                        inputName="platforms"
+                                                                        handleChange={handleChange}
+                                                                        query={searchQuery.platforms}
+                                                                    />
+                                                                )
+                                                            })
+                                                        }
+                                                    </div>
                                                 </>
                                             )
                                         }
                                     </form>
-                                    <button onClick={(()=>{toggleSearching(true)})}>Search</button>
+
                                 </>
                     }
 
