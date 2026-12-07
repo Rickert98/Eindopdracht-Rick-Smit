@@ -14,12 +14,23 @@
     --color-quaternary: #1f1c55;
     */
     --color-quaternary: #6966FF;
+    --color-quaternary-lighter: #817ffd;
     --color-primary-lighter: #414950;
 }
 
+button {
+    background-color: var(--color-quaternary);
+    border: 1px solid black;
+}
+
 button :hover {
+    background-color: var(--color-quaternary-lighter);
     cursor: pointer;
 }
+
+/*button--clicked {
+    background-color: var(--color-quaternary-lighter);
+}*/
 
 body {
     font-family: 'Lato', sans-serif;
