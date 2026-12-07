@@ -197,7 +197,7 @@ function SearchPage () {
         <>
             <div className={`inner-content-container ${styles['search-outer-container']}`}>
                 <section className={styles['section-search']}>
-                    <h1>Search Page</h1>
+                    <h1>Search Games</h1>
                     {
                         loading ? <p>Loading...</p> :
                             error === true ? <ErrorMessage message="Something went wrong with fetching data from external api. Try again later"/> :
