@@ -8,14 +8,12 @@
 
 :root {
     --color-primary: #343A40;
+    --color-primary-lighter: #414950;
     --color-secondary: #212529;
     --color-tertiary: #D9D9D9;
-    /*
-    --color-quaternary: #1f1c55;
-    */
+    --color-tertiary-lighter: #ffffff;
     --color-quaternary: #6966FF;
-    --color-quaternary-lighter: #817ffd;
-    --color-primary-lighter: #414950;
+    --color-quaternary-lighter: #8989ff;
 }
 
 button {
@@ -23,7 +21,7 @@ button {
     border: 1px solid black;
 }
 
-button :hover {
+button:hover {
     background-color: var(--color-quaternary-lighter);
     cursor: pointer;
 }
