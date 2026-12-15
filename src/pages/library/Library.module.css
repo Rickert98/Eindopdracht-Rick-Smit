@@ -47,6 +47,12 @@
 
 .filter-button:has(.radio-button:checked) {
     background-color: var(--color-quaternary);
+    cursor: auto;
+}
+
+.filter-button:hover {
+    background-color: var(--color-quaternary-lighter);
+    cursor: pointer;
 }
 
 .radio-button {

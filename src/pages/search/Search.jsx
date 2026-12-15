@@ -193,6 +193,11 @@ function SearchPage () {
         state === true ? toggleState(false) : toggleState(true);
     }
 
+    function search() {
+        event.preventDefault();
+        toggleSearching(true);
+    }
+
     return (
         <>
             <div className={`inner-content-container ${styles['search-outer-container']}`}>
@@ -217,7 +222,7 @@ function SearchPage () {
                                             </label>
                                             <button
                                                 className={styles['button-search']}
-                                                onClick={(()=>{toggleSearching(true)})}>
+                                                onClick={(()=>{search()})}>
                                                 Search
                                             </button>
                                         </div>
@@ -308,6 +313,11 @@ function SearchPage () {
                             })}
                         </ul>
                     )}
+                    {searchResults === 0 &&
+                        <div className={styles['no-results-wrapper']}>
+                            <p className={styles['no-results']}>Your search yielded no results. Try different something different</p>
+                        </div>
+                    }
                 </section>
             </div>
         </>

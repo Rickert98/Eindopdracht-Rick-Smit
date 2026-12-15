@@ -5,7 +5,7 @@ function SearchFilter ({filterName, value, inputName, handleChange, query}) {
     const [isChecked, toggleIsChecked] = useState(false);
 
     useEffect (() => {
-        const check = query?.includes(value.toString());
+        const check = query?.includes(value.toString()) ?? false;
         toggleIsChecked(check);
 
         console.log('dit is de query:', query)

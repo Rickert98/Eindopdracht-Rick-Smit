@@ -50,4 +50,12 @@
     color: black;
 }
 
+.button-logout {
+    flex-basis: 100px;
+    padding: 7px 0 7px 0;
+    border-radius: 20px;
+    border: none;
+    font-size: 16px;
+}
+
 

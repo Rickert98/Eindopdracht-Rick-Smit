@@ -7,9 +7,9 @@ function gameSpecs ({title, contents}) {
             <h2 className={styles['detail_header']}>
                 {title}
             </h2>
-            <p className={styles['detail_content']}>
+            <div className={styles['detail_content']}>
                 {contents}
-            </p>
+            </div>
         </article>
     )
 }

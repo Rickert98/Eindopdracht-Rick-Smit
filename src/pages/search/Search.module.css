@@ -42,3 +42,13 @@
 .section-results {
     margin-top: 20px;
 }
+
+.no-results-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.section-results {
+    width: fit-content;
+    border: 1px solid black;
+}

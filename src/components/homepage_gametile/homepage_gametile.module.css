@@ -10,7 +10,7 @@
 
 .tile-wrapper:hover {
     background-color: white;
-    box-shadow: 2px 2px 2px var(black);
+    box-shadow: 2px 2px 2px black;
 }
 
 .tile-button {
@@ -20,7 +20,10 @@
     flex-direction: column;
     background: none;
     border: none;
+}
 
+.tile-button:hover {
+    background: none;
 }
 
 .add-buttons {

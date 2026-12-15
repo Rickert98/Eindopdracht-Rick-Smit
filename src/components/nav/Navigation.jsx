@@ -32,7 +32,7 @@ function Navigation() {
                         <li className="nav_li">
                             <NavLink className={({isActive})=> isActive ? 'nav-link-active' : 'nav-link-inactive'} to={`/userprofile/${user.id}`}>Profile</NavLink>
                         </li>
-                        <button type="button" onClick={(() =>{logout()})}>Log uit</button>
+                        <button className="button-logout" type="button" onClick={(() =>{logout()})}>Log uit</button>
                     </>
                     :
                     <>
