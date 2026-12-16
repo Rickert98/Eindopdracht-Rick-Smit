@@ -19,6 +19,7 @@ function SearchPage () {
     const [searchResults, setSearchResults] = useState([]);
     const [searchQuery, setSearchQuery] = useState([]);
     const [searching, toggleSearching] = useState(false);
+    const [noResults, toggleNoResults] = useState(Boolean);
     const [userLibrary, setUserLibrary] = useState([]);
     const [filterGenres, setFilterGenres] = useState([]);
     const [genres, toggleGenres] = useState(false);
@@ -136,6 +137,11 @@ function SearchPage () {
                     },
                     signal: controller.signal,
                 });
+                if (response.data.results.length === 0) {
+                    toggleNoResults(true);
+                } else {
+                    toggleNoResults(false);
+                }
                 setSearchResults(response.data.results);
                 console.log("Succesfully received data from RAWG");
                 console.log(response);
@@ -313,7 +319,7 @@ function SearchPage () {
                             })}
                         </ul>
                     )}
-                    {searchResults === 0 &&
+                    {noResults === true &&
                         <div className={styles['no-results-wrapper']}>
                             <p className={styles['no-results']}>Your search yielded no results. Try different something different</p>
                         </div>
