@@ -12,7 +12,6 @@ import ErrorMessage from '../../components/errorMessage/ErrorMessage.jsx';
 import './Home.css';
 
 function Home () {
-    const token = localStorage.getItem('token');
     const API_URL_NOVI = `https://novi-backend-api-wgsgz.ondigitalocean.app/api/userLibrary`;
     const API_URL_RAWG = 'https://api.rawg.io/api/games';
     const API_KEY_RAWG = import.meta.env.VITE_API_KEY;

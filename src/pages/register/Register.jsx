@@ -1,10 +1,8 @@
-/* IN THE ONCHANGE FUNCTION THE CHECKBOX NEEDS TO PASS A BOOLEAN OR OTHERWISE THE API DOESNT WORK PROPERLY */
-
-
 import {useState} from 'react';
 import axios from "axios";
-import { useNavigate } from 'react-router-dom'
-import profilePicture from '../../assets/robot-2-fill.png'
+import { useNavigate } from 'react-router-dom';
+import profilePicture from '../../assets/robot-2-fill.png';
+import ErrorMessage from '../../components/errorMessage/ErrorMessage.jsx';
 
 function Register () {
     const navigate = useNavigate();
@@ -20,6 +18,7 @@ function Register () {
 
     });
     const [error, toggleError] = useState(false);
+    const [loading, toggleLoading] = useState(false);
 
     function handleChange(e) {
         const changedFieldName = e.target.name;
@@ -35,6 +34,7 @@ function Register () {
     async function formSubmit (e) {
         e.preventDefault();
         toggleError(false);
+        toggleLoading(true);
 
         console.log(formState);
 
@@ -77,7 +77,7 @@ function Register () {
 
             /* When new user succesfully registered.  Direct user to login page */
             navigate('/login');
-
+            toggleLoading(false);
         } catch(e) {
             console.error(e);
             toggleError(true);
@@ -138,7 +138,8 @@ function Register () {
                         />
                     </label>
                     <button type='Submit'>Registreren</button>
-                    {error === true ? <p>Iets is fout gegaan. Probeer opnieuw</p> : ''}
+                    {error === true && <ErrorMessage message="Something went wrong. Try again later."/>}
+                    {loading === true && <p>Loading...</p>}
                 </fieldset>
             </form>
         </section>

@@ -2,6 +2,7 @@ import {useContext, useState} from 'react';
 import { useNavigate } from 'react-router-dom'
 import axios from "axios";
 import { AuthContext } from '../../context/AuthContext.jsx';
+import ErrorMessage from '../../components/errorMessage/ErrorMessage.jsx';
 
 import './Login.css';
 
@@ -11,6 +12,7 @@ function Login () {
 
     /* Set States for the form and for errors */
     const [error, toggleError] = useState(false);
+    const [loading, toggleLoading] = useState(false);
     const [formState, setFormState] = useState({
         email: '',
         password: '',
@@ -28,6 +30,7 @@ function Login () {
     async function formSubmit (e) {
         e.preventDefault();
         toggleError(false);
+        toggleLoading(true);
 
         try {
             const response = await axios.post(`https://novi-backend-api-wgsgz.ondigitalocean.app/api/login`,
@@ -47,7 +50,8 @@ function Login () {
             login(response.data.token)
 
             /* When succesfully logged in direct the user to the homepage */
-            navigate("/")
+            navigate("/");
+            toggleLoading(false);
         } catch(e) {
             console.error(e);
             toggleError(true);
@@ -78,7 +82,8 @@ function Login () {
                     />
                 </label>
                 <button type='Submit'>Inloggen</button>
-                {error === true ? <p>Iets is fout gegaan. Probeer opnieuw</p> : ''}
+                {error === true && <ErrorMessage message="Something went wrong trying to log in. Try again later"/>}
+                {loading === true && <p>Loading...</p>}
             </fieldset>
         </form>
     )

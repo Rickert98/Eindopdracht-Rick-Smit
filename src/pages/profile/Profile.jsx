@@ -2,25 +2,27 @@ import axios from 'axios';
 import {useContext, useEffect, useState} from 'react';
 import { AuthContext } from '../../context/AuthContext.jsx';
 
-import testpicture from '../../assets/thumb-up-fill.png'
+import ErrorMessage from '../../components/errorMessage/ErrorMessage.jsx';
 
-import './Profile.css'
+import './Profile.css';
 
 function Profile () {
     const { user } = useContext(AuthContext);
 
     const [loading, toggleLoading] = useState(false);
+    const [error, toggleError] = useState(false);
     const [profile, setProfile] = useState({});
     const [updateProfilePicture, setUpdateProfilePicture] = useState([]);
     const [editProfilePicture, toggleEditProfilePicture] = useState(false);
 
     const [imgDate, setImgDate] = useState(Date.now());
 
-    const profilePicture = profile?.imageUrl ? `https://novi-backend-api-wgsgz.ondigitalocean.app${profile.imageUrl}?t=${imgDate}` : testpicture;
+    const profilePicture = profile?.imageUrl ? `https://novi-backend-api-wgsgz.ondigitalocean.app${profile.imageUrl}?t=${imgDate}` : '';
 
     useEffect (()=> {
         const token = localStorage.getItem('token');
         toggleLoading(true);
+        toggleError(false);
 
         async function fetchUserProfile() {
             try {
@@ -36,12 +38,15 @@ function Profile () {
                 toggleLoading(false);
             } catch (e){
                 console.error(e);
+                toggleError(true);
             }
         }
         fetchUserProfile();
     },[])
 
     async function UpdateProfilePicture () {
+        toggleError(false);
+        toggleLoading(true);
         try {
             const formData = new FormData();
             formData.append("imageUrl", updateProfilePicture[0]);
@@ -58,9 +63,11 @@ function Profile () {
             })
             setProfile(update.data);
             setImgDate(Date.now());
+            toggleLoading(false);
             console.log('here is the updated profile:', update.data)
         } catch (e) {
             console.error(e);
+            toggleError(true);
         }
     }
 
@@ -123,6 +130,7 @@ function Profile () {
                 </>
             }
             {loading === true && <p>Loading...</p>}
+            {error === true && <ErrorMessage message="Something went wrong. Try again later."/>}
         </>
     )
 }

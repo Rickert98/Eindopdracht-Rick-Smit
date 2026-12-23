@@ -51,6 +51,7 @@ function SearchPage () {
             } catch (e){
                 console.warn("RAWG api is not available");
                 console.error(e);
+                toggleError(true);
             }
             return function cleanup() {
                 controller.abort();
@@ -211,7 +212,7 @@ function SearchPage () {
                     <h1>Search Games</h1>
                     {
                         loading ? <p>Loading...</p> :
-                            error === true ? <ErrorMessage message="Something went wrong with fetching data from external api. Try again later"/> :
+                            error === true ? <ErrorMessage message="Something went wrong with fetching data from external api. Searchfunction unavailable. Try again later"/> :
                                 <>
                                     <form className={styles['search-form']}>
                                         <div>

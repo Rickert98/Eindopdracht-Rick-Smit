@@ -3,12 +3,13 @@ import {useContext, useEffect, useState} from 'react';
 import {useParams} from 'react-router-dom';
 import parse from 'html-react-parser';
 
-import mockGamesDetail from '../../constants/mockGamesDetail.json'
+import mockGamesDetail from '../../constants/mockGamesDetail.json';
 
 import Specs from '../../components/detailPageSpecs/detailPageSpecs.jsx';
 import SpecLister from '../../helpers/SpecLister.js';
 import UserReviewScore from '../../helpers/UserReviewScore.js';
 import AddButton from '../../components/addButton/AddButton.jsx';
+import ErrorMessage from '../../components/errorMessage/ErrorMessage.jsx';
 
 import styles from './Game_detail.module.css';
 import {AuthContext} from "../../context/AuthContext.jsx";
@@ -223,7 +224,7 @@ function GameDetail () {
                 </div>
             }
             {loading === true && <p>Loading...</p>}
-            {error && <p>Er ging iets mis met het ophalen van de data...</p>}
+            {error && <ErrorMessage message="Something went wrong with fetching the data."/>}
         </>
     )
 }

@@ -68,10 +68,6 @@ function Library () {
         setFilter(genres[0]);
     }, [userLibrary]);
 
-    useEffect(()=>{
-        console.log(genres)
-    },[genres]);
-
     return (
         <>
             {isAuth ?
